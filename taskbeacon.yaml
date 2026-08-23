@@ -1,0 +1,22 @@
+id: H000080
+slug: dichotic-listening
+title: Dichotic Listening
+acquisition: behavior
+variant: html
+cognitive_domain:
+  - auditory-perception
+  - speech-lateralization
+  - attention
+maturity: draft
+version:
+  release_tag: v0.1.0
+contracts:
+  taps: v0.2.0
+runtime:
+  profile: web
+evidence:
+  - https://doi.org/10.1016/0028-3932(95)00018-X
+  - https://doi.org/10.1002/(SICI)1097-0193(200006)10:2%3C87::AID-HBM50%3E3.0.CO;2-V
+  - https://doi.org/10.1093/cercor/bhn173
+maintainer:
+  - TaskBeacon
