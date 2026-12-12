@@ -28,7 +28,7 @@ export function runTrial(
   const triggers = settings.triggers as Record<string, number>;
   const factors = { ...pair, response_keys: responseKeys, response_syllables: syllables, block_idx };
 
-  Object.entries(factors).forEach(([key, value]) => trial.setTrialState(key, value));
+  Object.entries({ ...factors, subject_id: settings.subject_id, run_mode: settings.preview_mode === "demo" ? "demo" : "human", phase: "report" }).forEach(([key, value]) => trial.setTrialState(key, value));
 
   const context = (unit: any, phase: string, deadline: number, keys: string[], stimId: string) =>
     set_trial_context(unit, {
@@ -45,7 +45,7 @@ export function runTrial(
   const fixationDuration = Number(settings.fixation_duration);
   const fixation = trial.unit("fixation").addStim(stimBank.get("fixation"));
   context(fixation, "fixation", fixationDuration, [], "fixation");
-  fixation.show({ duration: fixationDuration, onset_trigger: triggers.fixation });
+  fixation.show({ duration: fixationDuration, onset_trigger: triggers.fixation }).to_dict();
 
   const audioDuration = Number(settings.audio_duration);
   const audioStimId = `pair_${pair.condition_id}`;
@@ -57,7 +57,7 @@ export function runTrial(
   audio.show({
     duration: audioDuration,
     onset_trigger: triggers[pair.homonym ? "audio_homonym" : "audio_different"]
-  });
+  }).to_dict();
 
   const responseWindow = Number(settings.response_window);
   const report = trial.unit("report").addStim(
@@ -74,7 +74,13 @@ export function runTrial(
     ),
     timeout_trigger: triggers.response_timeout,
     terminate_on_response: false
-  });
+  }).set_state({
+    response_trigger: (s: TrialSnapshot) => {
+      const key = responseOf(s);
+      return key ? triggers["response_" + keyToSyllable[key]] : null;
+    },
+    timeout_trigger: (s: TrialSnapshot) => responseOf(s) ? null : triggers.response_timeout
+  }).to_dict();
 
   trial.finalize((snapshot, _runtime, helpers) => {
     const responseKey = responseOf(snapshot);
@@ -93,7 +99,8 @@ export function runTrial(
 
     helpers.setTrialState("response_key", responseKey ?? "");
     helpers.setTrialState("response_syllable", responseSyllable);
-    helpers.setTrialState("response_rt", snapshot.units.report?.rt ?? null);
+    helpers.setTrialState("timed_out", responseKey === null);
+    helpers.setTrialState("response_rt", responseKey ? snapshot.units.report?.rt ?? null : null);
     helpers.setTrialState("matches_left", matchesLeft);
     helpers.setTrialState("matches_right", matchesRight);
     helpers.setTrialState("reported_ear", reportedEar);

@@ -7,7 +7,7 @@
 | Canonical Source | `T000080-dichotic-listening` |
 | Variant | Browser companion |
 | Version | `v0.1.0` |
-| Date Updated | 2026-08-23 |
+| Date Updated | 2026-12-13 |
 | PsyFlow Web | Shared local runtime |
 | Contract | TAPS `v0.2.0` |
 | Language | Chinese instructions; reference CV syllables |
@@ -40,3 +40,9 @@ Then open the task with `?task=H000080-dichotic-listening`.
 The shared runner exports one reduced row per logical trial plus raw stage/event data. Primary fields include condition and channel syllables, homonym status, response key and syllable, reaction time, left/right match flags, reported ear, valid-report status, outcome, and laterality-exclusion status.
 
 See [transfer_node.md](transfer_node.md) for the canonical-to-web alignment audit.
+
+## Audit notes (2026-12-13)
+
+Both runtimes use random_seed directly as the single block seed. All 36 ordered pairs occur once. The 0.5 s fixation, 0.4 s audio and 3.1 s report preserve the nominal four-second interval even on early reports. Homonyms count toward valid responses but never toward the laterality denominator. The sampler now interprets left_report_rate and right_report_rate as relative weights among valid non-homonym reports after timeout and intrusion draws.
+
+Each trial includes subject_id and run_mode. Instruction and summary screens are excluded. Use the tests in this repository to verify scoring and scheduling.

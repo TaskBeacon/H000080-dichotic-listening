@@ -19,8 +19,8 @@ window:
   monitor_distance_cm: 57
 
 task:
-  task_name: dichotic-listening
-  save_path: ./outputs/web
+  task_name: Dichotic Listening
+  save_path: ./outputs/human
   language: Chinese
   voice_enabled: false
   total_blocks: 1
@@ -68,7 +68,6 @@ task:
   key_list: [b, d, g, p, t, k, space]
   seed_mode: same_across_sub
   random_seed: 80080
-  overall_seed: 80080
   delta: 0.0
   exclude_homonyms_from_laterality: true
   audio_calibration_note: Calibrate headphone output near 70 dB SPL before human testing.
@@ -97,7 +96,7 @@ stimuli:
       按空格开始。
     color: white
     height: 0.62
-    wrapWidth: 900
+    wrapWidth: 24
     pos: [0, 0]
   fixation:
     type: text
@@ -119,14 +118,14 @@ stimuli:
     text: "您听得最清楚的是哪个音节？"
     color: white
     height: 0.65
-    wrapWidth: 900
+    wrapWidth: 22
     pos: [0, 3.5]
-  option_ba: {type: text, font: SimHei, text: "B\n/ba/", color: "#DDF3FF", height: 0.8, wrapWidth: 120, pos: [-5, 1.0]}
-  option_da: {type: text, font: SimHei, text: "D\n/da/", color: "#DDF3FF", height: 0.8, wrapWidth: 120, pos: [0, 1.0]}
-  option_ga: {type: text, font: SimHei, text: "G\n/ga/", color: "#DDF3FF", height: 0.8, wrapWidth: 120, pos: [5, 1.0]}
-  option_pa: {type: text, font: SimHei, text: "P\n/pa/", color: "#DDF3FF", height: 0.8, wrapWidth: 120, pos: [-5, -1.5]}
-  option_ta: {type: text, font: SimHei, text: "T\n/ta/", color: "#DDF3FF", height: 0.8, wrapWidth: 120, pos: [0, -1.5]}
-  option_ka: {type: text, font: SimHei, text: "K\n/ka/", color: "#DDF3FF", height: 0.8, wrapWidth: 120, pos: [5, -1.5]}
+  option_ba: {type: text, font: SimHei, text: "B\n/ba/", color: "#DDF3FF", height: 0.8, wrapWidth: 4, pos: [-5, 1.0]}
+  option_da: {type: text, font: SimHei, text: "D\n/da/", color: "#DDF3FF", height: 0.8, wrapWidth: 4, pos: [0, 1.0]}
+  option_ga: {type: text, font: SimHei, text: "G\n/ga/", color: "#DDF3FF", height: 0.8, wrapWidth: 4, pos: [5, 1.0]}
+  option_pa: {type: text, font: SimHei, text: "P\n/pa/", color: "#DDF3FF", height: 0.8, wrapWidth: 4, pos: [-5, -1.5]}
+  option_ta: {type: text, font: SimHei, text: "T\n/ta/", color: "#DDF3FF", height: 0.8, wrapWidth: 4, pos: [0, -1.5]}
+  option_ka: {type: text, font: SimHei, text: "K\n/ka/", color: "#DDF3FF", height: 0.8, wrapWidth: 4, pos: [5, -1.5]}
   good_bye:
     type: text
     font: SimHei
@@ -143,7 +142,7 @@ stimuli:
       按空格退出。
     color: white
     height: 0.62
-    wrapWidth: 900
+    wrapWidth: 23
     pos: [0, 0]
   pair_ba_ba: {type: sound, file: ./assets/pairs/ba_ba.wav, volume: 0.8}
   pair_ba_da: {type: sound, file: ./assets/pairs/ba_da.wav, volume: 0.8}
@@ -199,6 +198,6 @@ triggers:
     response_timeout: 47
     block_end: 90
     experiment_end: 99
-  driver: {type: browser_event}
+  driver: {type: mock, print_codes: true}
   policy: {strict: false}
   timing: {post_delay_s: 0.001}

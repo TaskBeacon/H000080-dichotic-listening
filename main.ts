@@ -33,6 +33,7 @@ function waitScreen(
   values?: (rows: ReducedTrialRow[]) => Record<string, unknown>
 ): CompiledTrial {
   const trial = new TrialBuilder({ trial_id: id, block_id: id, trial_index: index, condition: id });
+  trial.excludeFromReduced();
   const unit = trial.unit(id).addStim(
     values
       ? (_snapshot, runtime) => stimBank.get_and_format(stimId, values(runtime.getReducedRows()))
@@ -82,7 +83,15 @@ export async function main(root: HTMLElement) {
   const parsed = await loadConfig();
   const settings = TaskSettings.from_dict(parsed.task_config) as Settings;
   settings.triggers = parsed.trigger_config;
-  settings.overall_seed = Number(settings.random_seed ?? settings.overall_seed ?? 80080);
+  settings.block_seed = [Number(settings.random_seed)];
+  const duration = Number(settings.fixation_duration) + Number(settings.audio_duration) + Number(settings.response_window);
+  if (Math.abs(duration - Number(settings.pair_onset_interval)) > 1e-9) throw new Error("Phase durations must sum to the pair onset interval");
+  if (settings.conditions.length !== settings.total_trials || new Set(settings.conditions).size !== settings.total_trials) throw new Error("Each pair must appear exactly once");
+  for (const pair of settings.conditions) {
+    const spec = parsed.stim_config["pair_" + pair];
+    if (spec?.type !== "sound") throw new Error("Missing audio for " + pair);
+    spec.file = new URL(`./assets/pairs/${pair}.wav`, import.meta.url).href;
+  }
   const stimBank = new StimBank(parsed.stim_config);
   return mountTaskApp({
     root,
